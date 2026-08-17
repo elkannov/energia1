@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный рабочий лист — Энергия</title>
+<style>
+:root{
+  --bg:#f5f1e8; --card:#fffdf8; --ink:#263238; --muted:#68757a;
+  --accent:#527d8b; --accent2:#d9e8e8; --ok:#3d7b55; --bad:#b34b4b;
+  --line:#d8d1c5; --shadow:0 5px 18px rgba(60,50,35,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+.container{max-width:1100px;margin:auto;padding:24px}
+header{background:linear-gradient(135deg,#dce9e7,#f8f1df);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow);margin-bottom:22px}
+h1{margin:0 0 8px;font-size:32px;color:#315965}
+h2{color:#315965;margin-top:0}
+h3{margin-bottom:8px}
+.subtitle{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:var(--shadow)}
+.formula{display:inline-block;background:#edf4f3;border-radius:10px;padding:8px 14px;font-size:21px;font-weight:bold;margin:5px 0}
+.note{background:#f4ead5;border-left:5px solid #c59c52;padding:12px 15px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.question{border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0;background:#fff}
+.option{display:block;margin:8px 0;padding:7px;border-radius:8px}
+.option:hover{background:#f2f6f5}
+input[type="number"],input[type="text"],select{
+  width:130px;padding:9px;border:1px solid #b9c2c4;border-radius:8px;font-size:16px;background:white
+}
+input.wide{width:220px}
+select{width:220px}
+button{
+  border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:bold;
+  background:var(--accent);color:white;cursor:pointer;margin:5px
+}
+button:hover{filter:brightness(.95)}
+button.secondary{background:#7c878a}
+.result{margin-top:8px;padding:8px 10px;border-radius:8px;display:none;font-weight:bold}
+.correct{display:block;background:#e5f2e9;color:var(--ok)}
+.incorrect{display:block;background:#fae8e8;color:var(--bad)}
+.score{position:sticky;top:8px;z-index:5;background:#315965;color:white;padding:12px 16px;border-radius:12px;margin-bottom:15px;display:none}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+th{background:#edf4f3}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:bold;color:#315965}
+.small{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:20px}
+.badge{display:inline-block;padding:4px 9px;border-radius:20px;background:#e4efee;color:#315965;font-size:13px}
+@media(max-width:600px){.container{padding:12px}h1{font-size:25px}.card{padding:16px}input[type="number"],input[type="text"],select{width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="badge">Физика • 7 класс</div>
+  <h1>Энергия. Кинетическая и потенциальная энергия</h1>
+  <div class="subtitle">Интерактивный рабочий лист с автопроверкой</div>
+  <p><b>Инструкция:</b> используй <b>g = 10 Н/кг</b>, если в задаче не указано иное. Вводи числовой ответ без единицы измерения, если поле уже подписано.</p>
+</header>
+
+<div id="score" class="score"></div>
+
+<section class="card">
+<h2>1. Краткая теория</h2>
+<div class="grid">
+<div>
+<h3>Энергия</h3>
+<p>Энергия — физическая скалярная величина, характеризующая способность тела совершать работу.</p>
+<p>В СИ энергия измеряется в <b>джоулях (Дж)</b>.</p>
+</div>
+<div>
+<h3>Потенциальная энергия</h3>
+<p>Это энергия взаимодействия тел или частей одного тела.</p>
+<p>Для тела, поднятого над землёй:</p>
+<div class="formula">Eₚ = mgh</div>
+<p>Чем больше масса или высота, тем больше потенциальная энергия.</p>
+</div>
+<div>
+<h3>Кинетическая энергия</h3>
+<p>Это энергия, которой обладает движущееся тело.</p>
+<div class="formula">Eₖ = mv² / 2</div>
+<p>Кинетическая энергия зависит от массы и квадрата скорости.</p>
+</div>
+<div>
+<h3>Механическая энергия</h3>
+<p>В простейшем случае механическая энергия складывается из кинетической и потенциальной:</p>
+<div class="formula">Eₘ = Eₖ + Eₚ</div>
+<p>При движении тела вверх Eₚ увеличивается, а Eₖ уменьшается; при падении — наоборот.</p>
+</div>
+</div>
+<div class="note"><b>Важно:</b> уровень, относительно которого считают потенциальную энергию, выбирается условно. Поэтому значение Eₚ зависит от выбранного нулевого уровня.</div>
+<details>
+<summary>Формулы для повторения</summary>
+<p><b>Потенциальная:</b> Eₚ = mgh &nbsp;&nbsp; <b>Кинетическая:</b> Eₖ = mv²/2 &nbsp;&nbsp; <b>Изменение потенциальной:</b> A = −ΔEₚ &nbsp;&nbsp; <b>Изменение кинетической:</b> A = ΔEₖ</p>
+</details>
+</section>
+
+<section class="card">
+<h2>2. Проверь себя</h2>
+
+<div class="question" data-q="q1">
+<b>1. Какая величина является единицей энергии в СИ?</b>
+<label class="option"><input type="radio" name="q1" value="a"> А) Ньютон</label>
+<label class="option"><input type="radio" name="q1" value="b"> Б) Джоуль</label>
+<label class="option"><input type="radio" name="q1" value="c"> В) Паскаль</label>
+<label class="option"><input type="radio" name="q1" value="d"> Г) Ватт</label>
+<div class="result" id="r-q1"></div>
+</div>
+
+<div class="question" data-q="q2">
+<b>2. От чего зависит кинетическая энергия тела?</b>
+<label class="option"><input type="radio" name="q2" value="a"> А) Только от высоты</label>
+<label class="option"><input type="radio" name="q2" value="b"> Б) Только от массы</label>
+<label class="option"><input type="radio" name="q2" value="c"> В) От массы и квадрата скорости</label>
+<label class="option"><input type="radio" name="q2" value="d"> Г) Только от скорости</label>
+<div class="result" id="r-q2"></div>
+</div>
+
+<div class="question" data-q="q3">
+<b>3. Камень подняли выше над землёй. Что произошло с его потенциальной энергией?</b>
+<label class="option"><input type="radio" name="q3" value="a"> А) Увеличилась</label>
+<label class="option"><input type="radio" name="q3" value="b"> Б) Уменьшилась</label>
+<label class="option"><input type="radio" name="q3" value="c"> В) Не изменилась при любом выборе нулевого уровня</label>
+<label class="option"><input type="radio" name="q3" value="d"> Г) Стала равна нулю</label>
+<div class="result" id="r-q3"></div>
+</div>
+
+<div class="question" data-q="q4">
+<b>4. Как изменяются энергии мяча при падении вниз без учёта сопротивления воздуха?</b>
+<label class="option"><input type="radio" name="q4" value="a"> А) Eₚ растёт, Eₖ уменьшается</label>
+<label class="option"><input type="radio" name="q4" value="b"> Б) Eₚ уменьшается, Eₖ растёт</label>
+<label class="option"><input type="radio" name="q4" value="c"> В) Обе уменьшаются</label>
+<label class="option"><input type="radio" name="q4" value="d"> Г) Обе растут</label>
+<div class="result" id="r-q4"></div>
+</div>
+
+<div class="question" data-q="q5">
+<b>5. Какое тело обладает кинетической энергией?</b>
+<label class="option"><input type="radio" name="q5" value="a"> А) Только неподвижное тело</label>
+<label class="option"><input type="radio" name="q5" value="b"> Б) Движущееся тело</label>
+<label class="option"><input type="radio" name="q5" value="c"> В) Только тело на высоте</label>
+<label class="option"><input type="radio" name="q5" value="d"> Г) Только деформированная пружина</label>
+<div class="result" id="r-q5"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Установи соответствие</h2>
+<p>Соотнеси физическую величину с её формулой. В каждом пункте выбери один вариант.</p>
+<table>
+<tr><th>Физическая величина</th><th>Формула</th></tr>
+<tr>
+<td>1. Потенциальная энергия тела, поднятого над землёй</td>
+<td>
+<select id="m1">
+<option value="">— выбери —</option>
+<option value="a">Eₚ = mgh</option>
+<option value="b">Eₖ = mv² / 2</option>
+<option value="c">Eₘ = Eₖ + Eₚ</option>
+<option value="d">A = ΔEₖ</option>
+</select>
+</td>
+</tr>
+<tr>
+<td>2. Кинетическая энергия тела</td>
+<td>
+<select id="m2">
+<option value="">— выбери —</option>
+<option value="a">Eₚ = mgh</option>
+<option value="b">Eₖ = mv² / 2</option>
+<option value="c">Eₘ = Eₖ + Eₚ</option>
+<option value="d">A = ΔEₖ</option>
+</select>
+</td>
+</tr>
+<tr>
+<td>3. Механическая энергия</td>
+<td>
+<select id="m3">
+<option value="">— выбери —</option>
+<option value="a">Eₚ = mgh</option>
+<option value="b">Eₖ = mv² / 2</option>
+<option value="c">Eₘ = Eₖ + Eₚ</option>
+<option value="d">A = ΔEₖ</option>
+</select>
+</td>
+</tr>
+</table>
+<div id="matchingResult" class="result"></div>
+</section>
+
+<section class="card">
+<h2>4. Перевод единиц</h2>
+<p>Введи только число. Десятичную дробь можно записывать через точку или запятую.</p>
+
+<div class="question">
+<p><b>1.</b> 3,5 кДж = <input id="u1" type="text"> Дж</p>
+<div id="r-u1" class="result"></div>
+</div>
+<div class="question">
+<p><b>2.</b> 4200 Дж = <input id="u2" type="text"> кДж</p>
+<div id="r-u2" class="result"></div>
+</div>
+<div class="question">
+<p><b>3.</b> 250 см = <input id="u3" type="text"> м</p>
+<div id="r-u3" class="result"></div>
+</div>
+<div class="question">
+<p><b>4.</b> 80 г = <input id="u4" type="text"> кг</p>
+<div id="r-u4" class="result"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Простые задачи</h2>
+
+<div class="question">
+<b>Задача 1.</b> Тело массой 2 кг поднято на высоту 5 м. Найди его потенциальную энергию.
+<p>Eₚ = <input id="s1" type="text"> Дж</p>
+<div id="r-s1" class="result"></div>
+</div>
+
+<div class="question">
+<b>Задача 2.</b> Мяч массой 0,4 кг движется со скоростью 5 м/с. Найди кинетическую энергию.
+<p>Eₖ = <input id="s2" type="text"> Дж</p>
+<div id="r-s2" class="result"></div>
+</div>
+
+<div class="question">
+<b>Задача 3.</b> Потенциальная энергия тела массой 5 кг равна 1500 Дж. На какой высоте находится тело?
+<p>h = <input id="s3" type="text"> м</p>
+<div id="r-s3" class="result"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>6. Задачи повышенной сложности</h2>
+
+<div class="question">
+<b>Задача 1.</b> Камень массой 0,5 кг бросили вертикально вверх со скоростью 20 м/с. Сопротивлением воздуха пренебречь. На какую максимальную высоту относительно точки броска он поднимется?
+<p>h = <input id="h1" type="text"> м</p>
+<div id="r-h1" class="result"></div>
+</div>
+
+<div class="question">
+<b>Задача 2.</b> Кинетическая энергия тела уменьшилась в 4 раза. Во сколько раз изменилась скорость тела? Ответ введи как число, показывающее, во сколько раз скорость уменьшилась.
+<p>k = <input id="h2" type="text"> раз</p>
+<div id="r-h2" class="result"></div>
+</div>
+
+<div class="question">
+<b>Задача 3.</b> Мяч массой 100 г находится на высоте 5 м и движется вниз со скоростью 10 м/с. Найди его механическую энергию относительно поверхности земли.
+<p>Eₘ = <input id="h3" type="text"> Дж</p>
+<div id="r-h3" class="result"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>7. Итог</h2>
+<p>После выполнения всех заданий нажми кнопку автопроверки.</p>
+<button onclick="checkAll()">Проверить всё</button>
+<button class="secondary" onclick="resetAll()">Очистить ответы</button>
+<div id="final" class="result" style="margin-top:15px"></div>
+</section>
+
+<footer>
+Рабочий лист создан для обучения. Формулы и ключевые положения соответствуют учебным материалам по уроку «Энергия. Механическая энергия. Кинетическая и потенциальная энергия».
+</footer>
+</div>
+
+<script>
+const answers = {
+  q1:"b", q2:"c", q3:"a", q4:"b", q5:"b",
+  m1:"a", m2:"b", m3:"c",
+  u1:3500, u2:4.2, u3:2.5, u4:0.08,
+  s1:100, s2:5, s3:30,
+  h1:20, h2:2, h3:10
+};
+
+const explanations = {
+ q1:"В СИ энергия измеряется в джоулях.",
+ q2:"Формула Eₖ = mv²/2 показывает зависимость от массы и квадрата скорости.",
+ q3:"При увеличении высоты h в формуле Eₚ = mgh потенциальная энергия увеличивается.",
+ q4:"При падении высота уменьшается, поэтому Eₚ уменьшается, а скорость и Eₖ увеличиваются.",
+ q5:"Кинетическая энергия — энергия, которой обладает движущееся тело."
+};
+
+function parseNum(v){
+  if(v===null || v===undefined) return NaN;
+  return parseFloat(String(v).trim().replace(",", "."));
+}
+function same(a,b){
+  return Number.isFinite(a) && Math.abs(a-b) < Math.max(1e-9, Math.abs(b)*1e-6);
+}
+function show(id,ok,msg){
+  const el=document.getElementById(id);
+  el.textContent=msg;
+  el.className="result "+(ok?"correct":"incorrect");
+}
+function checkRadio(name, correct){
+  const picked=document.querySelector('input[name="'+name+'"]:checked');
+  const el=document.getElementById("r-"+name);
+  if(!picked){show("r-"+name,false,"Ответ не выбран.");return false;}
+  const ok=picked.value===correct;
+  show("r-"+name,ok,ok?explanations[name]:"Ответ выбран неверно. Проверь определение или соответствующую формулу.");
+  return ok;
+}
+function checkInput(id, expected, unitText){
+  const v=parseNum(document.getElementById(id).value);
+  const ok=same(v,expected);
+  show("r-"+id,ok,ok?"Верно.":"Проверь вычисления и перевод единиц.");
+  return ok;
+}
+
+function checkAll(){
+  let total=0, correct=0;
+
+  ["q1","q2","q3","q4","q5"].forEach(k=>{total++; if(checkRadio(k,answers[k])) correct++;});
+
+  let mOk=true;
+  ["m1","m2","m3"].forEach(k=>{
+    const ok=document.getElementById(k).value===answers[k];
+    if(!ok)mOk=false;
+  });
+  total++;
+  show("matchingResult",mOk,mOk?"Все соответствия установлены верно.":"Есть ошибки в соответствии. Сопоставь каждую величину с её формулой.");
+  if(mOk)correct++;
+
+  ["u1","u2","u3","u4","s1","s2","s3","h1","h2","h3"].forEach(k=>{
+    total++;
+    if(checkInput(k,answers[k])) correct++;
+  });
+
+  const percent=Math.round(correct/total*100);
+  const score=document.getElementById("score");
+  score.style.display="block";
+  score.textContent=`Результат: ${correct} из ${total} заданий — ${percent}%`;
+
+  const final=document.getElementById("final");
+  final.style.display="block";
+  if(percent>=90){
+    final.className="result correct";
+    final.textContent="Отличный результат! Ты уверенно владеешь темой.";
+  }else if(percent>=70){
+    final.className="result correct";
+    final.textContent="Хороший результат. Повтори формулы и задания, в которых были ошибки.";
+  }else{
+    final.className="result incorrect";
+    final.textContent="Стоит ещё раз повторить теорию и выполнить задания повторно.";
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resetAll(){
+  document.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);
+  document.querySelectorAll('input[type="text"], input[type="number"]').forEach(x=>x.value="");
+  document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);
+  document.querySelectorAll('.result').forEach(x=>{x.style.display="none";x.className="result";x.textContent="";});
+  document.getElementById("score").style.display="none";
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  document.querySelectorAll('input[type="text"]').forEach(inp=>{
+    inp.addEventListener("keydown",e=>{
+      if(e.key==="Enter") checkAll();
+    });
+  });
+});
+</script>
+</body>
+</html>
